@@ -1,0 +1,97 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+venv/
+.venv/
+env/
+ENV/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- ML: checkpoints & exported weights (large; do not commit) ---
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+*.mlmodel
+*.tflite
+*.pb
+*.h5
+*.pkl
+*.pickle
+*.joblib
+
+# --- Training / inference outputs (regenerate from code) ---
+results/
+outputs/
+runs/
+wandb/
+lightning_logs/
+tensorboard/
+
+# Optional: ignore plot PNGs outside results/ (training_curves often live under results/)
+# *.png
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Datasets (often large; keep structure with .gitkeep only) ---
+# Uncomment if your UIEB/raw-reference folders live under data/ and should not be pushed:
+# data/images/raw-890/
+# data/images/reference-890/
+# Or ignore all images under data but keep .gitkeep:
+# data/images/**
+# !data/images/.gitkeep
+
+# --- Environment & secrets ---
+.env
+.env.*
+!.env.example
+secrets/
+
+# --- Misc ---
+*.tmp
+*.temp
+.cache/
