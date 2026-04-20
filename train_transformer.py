@@ -9,7 +9,6 @@ from pathlib import Path
 import numpy as np
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
 from torch.optim import AdamW
 from torch.optim.lr_scheduler import CosineAnnealingLR, StepLR
 from torch.utils.data import DataLoader, Subset
@@ -45,7 +44,7 @@ def set_seed(seed: int) -> None:
 
 
 class CombinedLoss(nn.Module):
-    """Auxiliary multi-term loss for training only. Does NOT match logged val_ssim."""
+    """Auxiliary multi-term loss (no custom SSIM term)."""
 
     def __init__(self) -> None:
         super().__init__()
@@ -58,24 +57,10 @@ class CombinedLoss(nn.Module):
     def forward(self, pred: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
         loss_l1 = self.l1(pred, target)
         loss_mse = self.mse(pred, target)
-        loss_ssim = 1 - self.ssim_train_proxy(pred, target)
         pred_mean = self.rgb_mean(pred)
         targ_mean = self.rgb_mean(target)
         loss_color = torch.abs(pred_mean - targ_mean).mean()
-        return loss_l1 + 0.05 * loss_mse + 0.1 * loss_ssim + 0.05 * loss_color
-
-    def ssim_train_proxy(self, img1: torch.Tensor, img2: torch.Tensor) -> torch.Tensor:
-        c1 = 0.01**2
-        c2 = 0.03**2
-        mu1 = F.avg_pool2d(img1, 3, 1, 1)
-        mu2 = F.avg_pool2d(img2, 3, 1, 1)
-        sigma1 = F.avg_pool2d(img1**2, 3, 1, 1) - mu1**2
-        sigma2 = F.avg_pool2d(img2**2, 3, 1, 1) - mu2**2
-        sigma12 = F.avg_pool2d(img1 * img2, 3, 1, 1) - mu1 * mu2
-        ssim_map = ((2 * mu1 * mu2 + c1) * (2 * sigma12 + c2)) / (
-            (mu1**2 + mu2**2 + c1) * (sigma1 + sigma2 + c2)
-        )
-        return ssim_map.mean()
+        return loss_l1 + 0.05 * loss_mse + 0.05 * loss_color
 
 
 def build_training_loss_fn(loss_type: str) -> nn.Module:
@@ -134,7 +119,7 @@ def parse_args() -> argparse.Namespace:
         type=str,
         default="combined",
         choices=("l1", "mse", "combined"),
-        help="l1/mse align with PSNR; combined = L1 + weighted MSE/SSIM/color (see CombinedLoss)",
+        help="l1/mse align with PSNR; combined = L1 + weighted MSE + color term (see CombinedLoss)",
     )
     p.add_argument(
         "--grad_clip",

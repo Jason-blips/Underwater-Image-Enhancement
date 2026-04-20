@@ -83,6 +83,8 @@ python train_transformer.py --data_root data/images --epochs 80 --loss_type l1 -
 
 Flags (examples): `--no_se`, `--unfold_stride half|full`, `--num_res_blocks N`, `--loss_type l1|mse|combined`.
 
+`combined` currently means: **L1 + 0.05*MSE + 0.05*color-mean term** (no custom SSIM loss).
+
 ### Ablation (Transformer)
 
 ```bash
@@ -199,6 +201,8 @@ python train_transformer.py --data_root data/images --epochs 80 --loss_type l1 -
 ```
 
 常用参数：`--no_se`、`--unfold_stride half|full`、`--num_res_blocks N`、`--loss_type l1|mse|combined`。
+
+其中 `combined` 当前定义为：**L1 + 0.05*MSE + 0.05*颜色均值项**（不含自定义 SSIM 损失）。
 
 ### 消融实验（Transformer）
 
