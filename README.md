@@ -6,8 +6,8 @@
 ---
 
 ## English
-
-Baseline and experiments for **paired underwater enhancement** (e.g. UIEB raw → reference) with **PSNR / SSIM** on the validation set. The repo fits a typical course spec: CNN-style denoising/restoration, comparable metrics, and clear run artifacts.
+ 
+Baseline and experiments for **underwater image enhancement** (e.g. UIEB raw → reference) with **PSNR / SSIM** on the validation set. The repo fits a typical course spec: CNN-style denoising/restoration, comparable metrics, and clear run artifacts.
 
 > **Course context** (York `pl1028.012`–style): the brief points to **DnCNN / U-Net** and **PSNR/SSIM**; survey papers (e.g. Raveendran et al., 2021) help you justify datasets and metrics—not fixed tables to reproduce line-by-line.
 
@@ -138,7 +138,7 @@ Add a `LICENSE` file if you open-source (e.g. MIT).
 
 ## 中文
 
-面向**成对水下增强**（例如 UIEB：raw → reference）的基线与实验，在验证集上报告 **PSNR / SSIM**。仓库结构适合常见课程要求：类 CNN 去噪/复原、可对比指标、每次训练产出清晰日志与配置。
+面向**水下图像增强**（例如 UIEB：raw → reference）的基线与实验，在验证集上报告 **PSNR / SSIM**。仓库结构适合常见课程要求：类 CNN 去噪/复原、可对比指标、每次训练产出清晰日志与配置。
 
 > **课程背景**（约克 `pl1028.012` 一类）：任务说明通常要求 **DnCNN / U-Net** 与 **PSNR/SSIM**；综述文献（如 Raveendran et al., 2021）用于说明数据集与指标选型——**不是**逐表复现某篇论文的固定数字。
 
